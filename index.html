@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="es-PE">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>RiegoBot | Módulo de inventario</title>
+  <meta name="description" content="Conoce RiegoBot, un asistente modular para WhatsApp en desarrollo en Perú. Prueba el inventario con ingresos, salidas y kardex por producto.">
+  <meta name="theme-color" content="#fbfcf8">
+  <meta property="og:title" content="RiegoBot | Módulo de inventario">
+  <meta property="og:description" content="Prueba cómo registrar ingresos y salidas de almacén y consultar el kardex por producto.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="./assets/chat-circle-dots.svg" type="image/svg+xml">
+  <link rel="preload" href="./assets/manrope.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./sitio.css">
+  <script defer src="./inventario.js"></script>
+</head>
+<body>
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+  <header class="frame bar">
+    <a class="brand" href="./" aria-label="RiegoBot, inicio"><img src="./assets/chat-circle-dots.svg" alt="" width="36" height="36">RiegoBot</a>
+    <nav aria-label="Principal">
+      <a href="#inventario">Inventario</a>
+      <a href="#proyecto">El proyecto</a>
+      <a href="#preguntas">Preguntas</a>
+    </nav>
+    <a class="button outline" href="#contacto">Contacto <img src="./assets/chats-circle.svg" alt="" width="21" height="21"></a>
+  </header>
+  <main id="contenido">
+    <section class="frame hero" aria-labelledby="titulo">
+      <img class="photo" src="./assets/almacen.jpg" width="1672" height="941" fetchpriority="high" alt="Trabajador revisando el código de una caja en el almacén">
+      <div class="intro">
+        <p class="label"><img src="./assets/package.svg" alt="" width="22" height="22">Módulo de inventario</p>
+        <h1 id="titulo">Tu inventario<br><span>por WhatsApp.</span></h1>
+        <p class="lead">Estamos desarrollando RiegoBot para registrar ingresos y salidas de almacén y consultar el kardex desde el chat.</p>
+        <a class="button primary" href="#inventario">Probar la demo <img src="./assets/arrow-down.svg" alt="" width="20" height="20"></a>
+      </div>
+    </section>
+    <section id="inventario" class="inner demo" aria-labelledby="demo-title">
+      <h2 id="demo-title">Prueba el inventario</h2>
+      <p>Registra un movimiento y revisa el saldo en el kardex. La demo usa datos ficticios y se reinicia al recargar.</p>
+      <noscript>Activa JavaScript para probar el inventario.</noscript>
+      <div class="workspace" hidden>
+        <form id="movimiento" novalidate>
+          <label for="producto">Producto</label>
+          <select id="producto" name="producto"></select>
+          <fieldset>
+            <legend>Tipo de movimiento</legend>
+            <div class="switch">
+              <label><input type="radio" name="tipo" value="ingreso" checked><span>Ingreso</span></label>
+              <label><input type="radio" name="tipo" value="salida"><span>Salida</span></label>
+            </div>
+          </fieldset>
+          <label for="cantidad">Cantidad en unidades</label>
+          <input id="cantidad" type="number" inputmode="numeric" min="1" max="99999" step="1" value="5" required aria-describedby="error">
+          <p id="error" role="alert"></p>
+          <button class="button primary" type="submit">Registrar ingreso</button>
+        </form>
+        <section class="stock" aria-labelledby="kardex">
+          <div class="stock-head">
+            <h3 id="kardex">Kardex</h3>
+            <button type="button" id="reset"><img src="./assets/arrow-counter-clockwise.svg" alt="" width="19" height="19">Reiniciar demo</button>
+          </div>
+          <p class="balance">Saldo actual <strong id="saldo"></strong></p>
+          <div class="ledger" tabindex="0" role="region" aria-label="Historial, del movimiento más reciente al más antiguo">
+            <table>
+              <caption class="sr"></caption>
+              <thead><tr><th>Movimiento</th><th>Ingreso</th><th>Salida</th><th>Saldo</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <div class="message">
+            <img src="./assets/chat-circle-dots.svg" alt="RiegoBot" width="24" height="24">
+            <p id="respuesta" role="status" aria-atomic="true"></p>
+          </div>
+        </section>
+      </div>
+    </section>
+    <section class="about" id="proyecto" aria-labelledby="about-title">
+      <div class="inner">
+        <h2 id="about-title">Un asistente para el trabajo diario.</h2>
+        <p>RiegoBot es un proyecto en desarrollo en Perú. El asistente se organiza en módulos para que cada equipo pueda consultar y registrar información desde una conversación de WhatsApp.</p>
+        <p>Empezamos por el almacén. El módulo de inventario permite probar qué pasa con las existencias de un producto cuando llega un pedido o se entregan materiales.</p>
+      </div>
+    </section>
+    <section class="inner faq" id="preguntas" aria-labelledby="faq-title">
+      <h2 id="faq-title">Preguntas frecuentes</h2>
+      <div>
+        <details>
+          <summary>¿Ya puedo escribir por WhatsApp?</summary>
+          <p>El canal de WhatsApp está en preparación. Por ahora puedes probar el flujo de inventario en esta página sin enviar mensajes.</p>
+        </details>
+        <details>
+          <summary>¿Qué muestra el kardex?</summary>
+          <p>El kardex muestra el historial de cada producto en unidades. Cada ingreso suma existencias y cada salida las descuenta. El movimiento más reciente aparece primero.</p>
+        </details>
+        <details>
+          <summary>¿Qué pasa si retiro más de lo disponible?</summary>
+          <p>La demo indica cuántas unidades quedan y conserva el saldo. Para registrar la salida, reduce la cantidad o registra primero un ingreso.</p>
+        </details>
+        <details>
+          <summary>¿Se guardan mis movimientos?</summary>
+          <p>La demo funciona en la memoria de esta página. Los movimientos se pierden al recargar, cerrar la pestaña o reiniciar la demo. Usa solo datos de prueba. Consulta nuestra <a href="./privacidad.html">política de privacidad</a>.</p>
+        </details>
+      </div>
+    </section>
+    <section id="contacto" class="inner contact" aria-labelledby="contact-title">
+      <div>
+        <h2 id="contact-title">Contacto</h2>
+        <p>Comparte una pregunta o una sugerencia sobre RiegoBot en GitHub. Las consultas son públicas. Evita incluir teléfonos, credenciales o datos de tu almacén.</p>
+      </div>
+      <a class="button primary" href="https://github.com/willyuceda10-alt/riegobot-web/issues"><img src="./assets/github-logo.svg" width="22" height="22" alt="">Consultas en GitHub <img src="./assets/arrow-up-right.svg" width="18" height="18" alt=""></a>
+    </section>
+  </main>
+  <footer class="inner">
+    <a class="brand" href="./"><img src="./assets/chat-circle-dots.svg" width="26" height="26" alt="">RiegoBot</a>
+    <a href="./privacidad.html">Política de privacidad</a>
+  </footer>
+</body>
+</html>
